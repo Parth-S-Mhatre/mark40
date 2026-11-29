@@ -86,9 +86,9 @@ environment settings after deployment if recommendations are needed.
 
 ## Deploy the frontend to Netlify
 
-The root `netlify.toml` sets `client/` as the base directory. Let Netlify's
-Next.js adapter manage the publish output so server-rendered and dynamic routes
-are deployed correctly. Import the repository as a new Netlify site, set
+The root `netlify.toml` sets `client/` as the base directory and `.next` as the
+Next.js build output. Install Netlify's Next.js Runtime so it packages
+server-rendered and dynamic routes correctly. Import the repository as a new Netlify site, set
 `NEXT_PUBLIC_API_BASE_URL` in the site's environment variables to the public
 Render URL, and deploy. Then set the Netlify site origin in Render's
 `FRONTEND_URL` and `CORS_ALLOWED_ORIGINS` and redeploy the backend. Add the
