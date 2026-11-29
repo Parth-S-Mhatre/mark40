@@ -205,7 +205,7 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
               <CardHeader className="flex flex-row items-start justify-between gap-4">
                 <div>
                   <CardTitle className="text-xl">Project overview</CardTitle>
-                  <p className="mt-3 max-w-4xl text-sm leading-6 text-zinc-300">{plan.roadmap.projectSummary}</p>
+                  <p className="reading-copy mt-3 max-w-4xl text-zinc-300">{plan.roadmap.projectSummary}</p>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/[0.1] px-3 py-1 text-xs text-zinc-400">{progressPercent}% complete</span>
               </CardHeader>
@@ -242,10 +242,10 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
                               <span className="text-xs text-zinc-500">{module.difficulty} · {module.estimatedMinutes} min</span>
                             </div>
                             <h3 className={`mt-2 text-lg font-semibold ${completed ? "text-zinc-400 line-through" : "text-zinc-100"}`}>{module.title}</h3>
-                            <p className="mt-1 text-sm text-zinc-400">{module.objective}</p>
-                            <div className="mt-4 space-y-4 text-sm leading-6 text-zinc-300">
+                            <p className="reading-copy mt-1 text-zinc-400">{module.objective}</p>
+                            <div className="reading-copy mt-4 space-y-4 text-zinc-300">
                               <p className="whitespace-pre-wrap">{module.lesson}</p>
-                              <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4"><p className="font-medium text-zinc-100">Try it</p><p className="mt-1 whitespace-pre-wrap text-zinc-400">{module.exercise}</p></div>
+                              <div className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-4"><p className="font-bold text-zinc-100">Try it</p><p className="reading-copy mt-1 whitespace-pre-wrap text-zinc-400">{module.exercise}</p></div>
                               <p><span className="font-medium text-zinc-200">Checkpoint: </span>{module.checkpoint}</p>
                             </div>
                             <div className="mt-4 flex flex-wrap gap-2">
@@ -266,7 +266,7 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
             </section>
 
             <section className="space-y-4" aria-labelledby="codegen-heading">
-              <div><p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">PRACTICE IN THE REPO</p><h2 id="codegen-heading" className="mt-1 text-xl font-semibold text-zinc-100">Generate a code proposal</h2><p className="mt-1 text-sm text-zinc-400">Ask for a small change. Mark40 returns a reviewable diff based on indexed files; it never applies the change.</p></div>
+              <div><p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">PRACTICE IN THE REPO</p><h2 id="codegen-heading" className="mt-1 text-xl font-semibold text-zinc-100">Generate a code proposal</h2><p className="reading-copy mt-1 text-zinc-400">Ask for a small change. Mark40 returns a reviewable diff based on indexed files; it never applies the change.</p></div>
               <Card className="border-white/[0.08] bg-[#101012] text-zinc-100">
                 <CardContent className="p-5">
                   <form onSubmit={submitCodeTask} className="space-y-3">

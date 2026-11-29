@@ -21,7 +21,7 @@ export function ChatMarkdown({
 }) {
   return (
     <Streamdown
-      className={cn("chat-markdown max-w-none text-sm leading-7 text-foreground", className)}
+      className={cn("chat-markdown reading-copy max-w-none text-foreground", className)}
       mode={isStreaming ? "streaming" : "static"}
       plugins={streamdownPlugins}
       shikiTheme={["github-light", "github-dark"]}

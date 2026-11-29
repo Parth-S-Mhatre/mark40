@@ -89,12 +89,12 @@ export function ChatMessages({
                     className={cn(!isUser && "max-w-full")}
                   >
                     <BubbleContent className={cn(
-                      "text-foreground",
+                      "reading-copy text-foreground",
                       isUser && "shadow-sm",
                       !isUser && "w-full max-w-full border-border/70 px-4 py-3 shadow-sm"
                     )}>
                       {isUser ? (
-                        <span className="whitespace-pre-wrap">
+                        <span className="reading-copy whitespace-pre-wrap">
                           {message.content}
                         </span>
                       ) : (
