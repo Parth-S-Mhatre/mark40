@@ -1,0 +1,11 @@
+OffBit font files
+
+Designed by Teguh Arief / Power Type.
+Source: https://power-type.com/offbit/
+
+The copy of OffBit used in this project was obtained from CDNFonts and is
+offered there for personal use. Commercial use requires a commercial license
+from the type foundry. Review the current license terms before distributing
+or using this font commercially.
+
+License information: https://www.cdnfonts.com/offbit.font

@@ -1,0 +1,59 @@
+databases:
+  - name: mark40-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    databaseName: mark40
+    user: mark40
+
+services:
+  - type: web
+    name: mark40-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/auth/login-url
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: nvidia
+      - key: DB_HOST
+        fromDatabase:
+          name: mark40-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: mark40-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: mark40-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: mark40-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: mark40-db
+          property: password
+      - key: SESSION_COOKIE_SAME_SITE
+        value: None
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: TOKEN_ENCRYPTOR_PASSWORD
+        generateValue: true
+      - key: TOKEN_ENCRYPTOR_SALT
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
