@@ -77,9 +77,9 @@ export function RepoCard({ repo }: { repo: Repository }) {
         </div>
       </div>
 
-      <footer className="flex items-center justify-between gap-3 border-t border-black/[0.06] px-5 py-3.5 dark:border-white/[0.07]">
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-3.5 dark:border-white/[0.07] sm:px-5">
         {repo.htmlUrl ? <a href={repo.htmlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition hover:text-[#1d1d1f] dark:text-zinc-300 dark:hover:text-white"><ExternalLink className="size-4" />GitHub</a> : <span />}
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           {indexComplete ? (
             <span role="status" className="inline-flex h-9 items-center gap-2 rounded-xl bg-emerald-500/15 px-4 text-sm font-medium text-emerald-700 dark:text-emerald-300">
               <Check className="repo-index-check size-4" />Indexed — opening chat

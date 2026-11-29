@@ -1,28 +1,15 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-export function Mark40Icon({ className, ...props }: React.SVGProps<SVGSVGElement>) {
+export function Mark40Icon({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
+    <Image
+      src="/images/mark40-icon.png"
+      alt=""
+      width={512}
+      height={512}
       aria-hidden="true"
       className={cn("size-8", className)}
-      {...props}
-    >
-      <rect width="32" height="32" rx="8" fill="#050505" />
-      <text
-        x="50%"
-        y="51%"
-        dominantBaseline="middle"
-        textAnchor="middle"
-        fill="#fff"
-        fontSize="9"
-        fontWeight="700"
-        fontFamily="system-ui, sans-serif"
-        letterSpacing="-.35"
-      >
-        M40
-      </text>
-    </svg>
+    />
   );
 }

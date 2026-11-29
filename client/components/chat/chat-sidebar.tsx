@@ -31,7 +31,7 @@ export function ChatSidebar({
   const reindex = useStartIndexing();
 
   return (
-    <aside className="flex w-full flex-col border-b border-border/80 bg-card/35 md:w-72 md:shrink-0 md:border-r md:border-b-0">
+    <aside className="flex max-h-56 w-full min-w-0 flex-col border-b border-border/80 bg-card/35 md:max-h-none md:w-72 md:shrink-0 md:border-r md:border-b-0">
       <div className="space-y-3 p-4">
         <div className="space-y-1">
           <p className="truncate text-sm font-medium">{repo.fullName}</p>
@@ -75,7 +75,7 @@ export function ChatSidebar({
         Sessions
       </div>
 
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         <div className="space-y-1 px-2 pb-4">
           {!ready && (
             <p className="px-2 text-xs text-muted-foreground">

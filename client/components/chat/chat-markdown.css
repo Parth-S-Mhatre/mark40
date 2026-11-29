@@ -63,7 +63,14 @@
 }
 
 .chat-markdown [data-streamdown="code-block"] {
+  max-width: 100%;
+  overflow-x: auto;
   margin: 0.75rem 0;
+}
+
+.chat-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .chat-markdown [data-streamdown="link"] {

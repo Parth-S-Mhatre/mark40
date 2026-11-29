@@ -22,8 +22,8 @@ export function ProductPreview() {
         <button type="button" className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 px-2.5 py-1.5 text-[11px] font-medium text-slate-700"><GitBranch className="size-3" />mark40/web<ChevronDown className="size-3" /></button>
       </div>
 
-      <div className="grid min-h-[350px] grid-cols-[138px_1fr] sm:grid-cols-[178px_1fr]">
-        <aside className="border-r border-slate-200 bg-slate-50/80 p-3">
+      <div className="grid min-h-[350px] grid-cols-1 sm:grid-cols-[178px_minmax(0,1fr)]">
+        <aside className="hidden border-r border-slate-200 bg-slate-50/80 p-3 sm:block">
           <p className="mb-3 px-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Files</p>
           <div className="space-y-2 text-[11px] text-slate-600">
             <div className="flex items-center gap-1.5 font-medium text-slate-700"><ChevronDown className="size-3" /><Folder className="size-3 text-blue-500" />src</div>

@@ -43,7 +43,7 @@ export function OverviewDashboard() {
                 </Button>
               </div>
             </div>
-            <div className="relative z-10 mt-8 flex gap-5 border-t border-black/[0.09] pt-5 text-xs text-zinc-500 dark:border-white/[0.09] dark:text-zinc-400 sm:max-w-xl">
+            <div className="relative z-10 mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-black/[0.09] pt-5 text-xs text-zinc-500 dark:border-white/[0.09] dark:text-zinc-400 sm:max-w-xl">
               <span><strong className="mr-1.5 text-[#1d1d1f] dark:text-white">{repos.isLoading ? "—" : repositories.length}</strong>repositories</span>
               <span><strong className="mr-1.5 text-emerald-300">{repos.isLoading ? "—" : readyCount}</strong>indexed</span>
               <span><strong className="mr-1.5 text-blue-300">{repos.isLoading ? "—" : indexingCount}</strong>indexing</span>

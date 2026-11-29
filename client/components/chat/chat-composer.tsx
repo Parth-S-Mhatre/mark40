@@ -29,15 +29,15 @@ export function ChatComposer({
   }
 
   return (
-    <div className="border-t border-border/80 bg-background/85 p-4 backdrop-blur-xl">
-      <div className="mx-auto max-w-4xl space-y-2">
-        <div className="flex items-end gap-2 rounded-[1.25rem] border border-border/80 bg-card p-2 shadow-sm transition-shadow duration-150 focus-within:ring-2 focus-within:ring-ring/20">
+    <div className="border-t border-border/80 bg-background/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:p-4">
+      <div className="mx-auto max-w-4xl min-w-0 space-y-2">
+        <div className="flex min-w-0 items-end gap-2 rounded-[1.25rem] border border-border/80 bg-card p-2 shadow-sm transition-shadow duration-150 focus-within:ring-2 focus-within:ring-ring/20">
           <Textarea
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="Ask about architecture, files, flows…"
             disabled={disabled}
-            className="min-h-12 flex-1 border-0 bg-transparent px-3 py-2 shadow-none focus-visible:ring-0"
+            className="min-h-12 min-w-0 flex-1 border-0 bg-transparent px-2 py-2 shadow-none focus-visible:ring-0 sm:px-3"
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();

@@ -139,7 +139,7 @@ export function getGithubLoginUrl() {
 
 let csrfTokenRequest: Promise<string> | null = null;
 
-async function getCsrfToken() {
+export async function getCsrfToken() {
   if (typeof document === "undefined") return undefined;
   const tokenCookie = document.cookie.split(";").map((cookie) => cookie.trim())
     .find((cookie) => cookie.startsWith("XSRF-TOKEN="));

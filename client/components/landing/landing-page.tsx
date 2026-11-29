@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
-import { Mark40Icon } from "@/components/icons/mark40-icon";
+import { Mark40Logo } from "@/components/icons/mark40-logo";
 import { AnswerPreview } from "@/components/landing/product-preview";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { useCurrentUser } from "@/hooks/use-auth";
@@ -52,8 +52,7 @@ export function LandingPage() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-white/[0.08] dark:bg-black/95">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Mark40 home">
-            <Mark40Icon className="size-8" />
-            <span className="text-[15px] font-semibold tracking-tight dark:text-zinc-100">Mark40</span>
+            <Mark40Logo className="w-32" />
           </Link>
 
           <nav ref={desktopNavRef} aria-label="Main navigation" onMouseLeave={() => setNavPill((current) => ({ ...current, visible: false }))} className="relative hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/55 p-1 shadow-sm backdrop-blur-md dark:border-white/[0.1] dark:bg-white/[0.035] md:flex">
@@ -118,7 +117,7 @@ export function LandingPage() {
 
       <footer className="border-t border-slate-200 bg-white dark:border-white/[0.08] dark:bg-black">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="flex items-center gap-2"><Mark40Icon className="size-7" /><span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Mark40</span></Link>
+          <Link href="/" className="flex items-center" aria-label="Mark40 home"><Mark40Logo className="w-28" /></Link>
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-xs text-slate-500 dark:text-zinc-400"><a className="hover:text-slate-900 dark:hover:text-white" href="#features">Features</a><a className="hover:text-slate-900 dark:hover:text-white" href="#preview">Preview</a><Link className="hover:text-slate-900 dark:hover:text-white" href={user ? "/dashboard" : "/login"}>{user ? "Workspace" : "Login"}</Link></nav>
           <p className="text-xs text-slate-400 dark:text-zinc-500">© {new Date().getFullYear()} Mark40</p>
         </div>

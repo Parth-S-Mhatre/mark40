@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, Menu, User as UserIcon, X } from "lucide-react";
 
-import { Mark40Icon } from "@/components/icons/mark40-icon";
+import { Mark40Logo } from "@/components/icons/mark40-logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
@@ -17,18 +17,14 @@ import { cn } from "@/lib/utils";
 export function BrandMark({ className }: { className?: string }) {
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      <Mark40Icon className="size-9" />
-      <div>
-        <p className="text-base font-semibold leading-tight tracking-[0.12em] text-[#1d1d1f]">MARK40</p>
-        <p className="mt-1 font-mono text-[9px] tracking-[0.16em] text-blue-600/75">CODE INTELLIGENCE</p>
-      </div>
+      <Mark40Logo className="w-[8.5rem]" />
     </div>
   );
 }
 
-function UserAvatar({ user }: { user?: User }) {
+function UserAvatar({ user, className }: { user?: User; className?: string }) {
   return (
-    <Avatar className="size-11 border border-black/[0.08]">
+    <Avatar className={cn("size-11 border border-black/[0.08]", className)}>
       <AvatarImage
         src={user?.avatarUrl ?? undefined}
         alt={user?.githubUsername ?? "User"}
@@ -63,7 +59,7 @@ export function AppShell({
   const displayName = user?.displayName || user?.githubUsername || "Developer";
 
   return (
-    <div className="ios-app flex min-h-svh bg-background text-foreground">
+    <div className="ios-app flex min-h-svh overflow-x-hidden bg-background text-foreground">
       {sidebarOpen && (
         <button
           type="button"
@@ -75,7 +71,7 @@ export function AppShell({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col border-r border-black/[0.06] bg-white/95 px-5 backdrop-blur-2xl transition-transform duration-300 dark:border-white/[0.06] dark:bg-[#080808]/95 lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col border-r border-white/[0.08] !bg-black px-5 transition-transform duration-300 lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -84,7 +80,7 @@ export function AppShell({
           <Button
             variant="ghost"
             size="icon"
-            className="text-[#6e7076] hover:bg-black/[0.05] hover:text-[#1d1d1f] lg:hidden"
+            className="text-zinc-400 hover:bg-white/[0.08] hover:text-white lg:hidden"
             aria-label="Close navigation menu"
             onClick={() => setSidebarOpen(false)}
           >
@@ -95,7 +91,7 @@ export function AppShell({
         <nav aria-label="Workspace navigation" className="flex-1 pt-5">
           {dashboardNavGroups.map((group) => (
             <section key={group.label} className="mb-8">
-              <h2 className="mb-3 px-3 text-sm font-semibold text-[#6e7076]">
+              <h2 className="mb-3 px-3 text-sm font-semibold text-zinc-400">
                 {group.label}
               </h2>
               <div className="space-y-1">
@@ -112,8 +108,8 @@ export function AppShell({
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium transition-colors",
                         isActive
-                          ? "bg-blue-600/[0.08] text-blue-700"
-                          : "text-[#4b4c50] hover:bg-black/[0.04] hover:text-[#1d1d1f]",
+                          ? "bg-blue-500/15 text-blue-300"
+                          : "text-zinc-300 hover:bg-white/[0.08] hover:text-white",
                       )}
                     >
                       <Icon className="size-5" />
@@ -126,19 +122,19 @@ export function AppShell({
           ))}
         </nav>
 
-        <div className="-mx-5 mt-auto border-t border-black/[0.06] px-5 py-4">
+        <div className="-mx-5 mt-auto border-t border-white/[0.08] px-5 py-4">
           <div className="flex min-w-0 items-center gap-3">
             <UserAvatar user={user} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-[#1d1d1f]">{displayName}</p>
-              <p className="truncate text-sm text-[#6e7076]">
+              <p className="truncate text-sm font-medium text-zinc-100">{displayName}</p>
+              <p className="truncate text-sm text-zinc-400">
                 {user?.githubUsername ? `@${user.githubUsername}` : "GitHub User"}
               </p>
             </div>
             <Button
               variant="ghost"
               size="icon"
-              className="size-9 shrink-0 text-[#6e7076] hover:bg-black/[0.05] hover:text-[#1d1d1f]"
+              className="size-9 shrink-0 text-zinc-400 hover:bg-white/[0.08] hover:text-white"
               title="Log out"
               aria-label="Log out"
               disabled={logout.isPending}
@@ -150,7 +146,7 @@ export function AppShell({
         </div>
       </aside>
 
-      <main className="relative flex min-h-svh min-w-0 flex-1 flex-col bg-background">
+      <main className="relative flex min-h-svh min-w-0 flex-1 flex-col overflow-x-hidden bg-background">
         <Button
           variant="ghost"
           size="icon"
@@ -160,8 +156,8 @@ export function AppShell({
         >
           <Menu />
         </Button>
-        {!hideWorkspaceHeader && <header className="sticky top-0 z-30 flex min-h-[4.5rem] shrink-0 items-center justify-between gap-4 border-b border-black/[0.08] bg-background/90 px-5 pl-16 backdrop-blur-xl dark:border-white/[0.08] dark:bg-black/90 sm:px-7 sm:pl-20 lg:px-9">
-          <div className="min-w-0">
+        {!hideWorkspaceHeader && <header className="sticky top-0 z-30 flex min-h-[4.5rem] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-black/[0.08] bg-background/90 px-4 py-2 pl-14 backdrop-blur-xl dark:border-white/[0.08] dark:bg-black/90 sm:flex-nowrap sm:gap-4 sm:px-7 sm:py-0 sm:pl-20 lg:px-9">
+          <div className={cn("min-w-0", actions ? "w-full sm:w-auto sm:flex-1" : "flex-1")}>
             {title ? (
               <>
                 <p className="truncate text-sm font-semibold text-[#252629] dark:text-zinc-100">{title}</p>
@@ -171,14 +167,14 @@ export function AppShell({
               <div className="text-sm text-[#6e7076] dark:text-zinc-400">Workspace <span className="px-2 text-[#c4c5ca] dark:text-zinc-600">/</span><span className="font-medium text-[#252629] dark:text-zinc-100">{pathname.startsWith("/repositories") ? "Repositories" : pathname.startsWith("/settings") ? "Settings" : "Overview"}</span></div>
             )}
           </div>
-          <div className="flex items-center gap-3">
+          <div className={cn("flex max-w-full flex-wrap items-center gap-2 sm:gap-3", actions && "ml-auto sm:ml-0")}>
             {actions}
             <ModeToggle />
             <div className="hidden text-right sm:block"><p className="text-sm font-medium text-[#252629]">{displayName}</p><p className="text-xs text-[#868890]">GitHub connected</p></div>
-            <UserAvatar user={user} />
+            <UserAvatar user={user} className="hidden sm:flex" />
           </div>
         </header>}
-        <div className={cn("min-h-0 flex-1 overflow-y-auto", fullBleed ? "p-0" : "p-5 sm:p-8 lg:p-10")}>
+        <div className={cn("min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto", fullBleed ? "p-0" : "p-4 sm:p-8 lg:p-10")}>
           <div key={pathname} className={cn("ios-page-enter", fullBleed && "h-full")}>{children}</div>
         </div>
       </main>

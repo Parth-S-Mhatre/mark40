@@ -157,7 +157,7 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
         </div>
       }
     >
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-7 lg:px-9">
+      <main className="mx-auto w-full min-w-0 max-w-6xl space-y-6 py-4 sm:py-6">
         <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">LEARNING PROJECT</p>
@@ -220,7 +220,7 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
             </Card>
 
             <section className="space-y-4" aria-labelledby="roadmap-heading">
-              <div className="flex items-end justify-between gap-4">
+              <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
                 <div><p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">YOUR NEXT STEPS</p><h2 id="roadmap-heading" className="mt-1 text-xl font-semibold text-zinc-100">Learning roadmap</h2></div>
                 <span className="text-sm text-zinc-500">{completedIndices.size} of {plan.roadmap.modules.length} complete</span>
               </div>
@@ -282,8 +282,8 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
               {(proposalsQuery.data ?? []).map((proposal: CodeProposal) => (
                 <Card key={proposal.id} className="border-white/[0.08] bg-[#101012] text-zinc-100">
                   <CardContent className="space-y-4 p-5">
-                    <div className="flex items-start justify-between gap-4">
-                      <div><h3 className="font-medium">{proposal.title || proposal.task}</h3><p className="mt-1 text-sm text-zinc-400">{proposal.summary || proposal.task}</p></div>
+                    <div className="flex min-w-0 flex-col items-start justify-between gap-3 sm:flex-row sm:items-start">
+                      <div className="min-w-0"><h3 className="break-words font-medium">{proposal.title || proposal.task}</h3><p className="mt-1 text-sm text-zinc-400">{proposal.summary || proposal.task}</p></div>
                       <span className="shrink-0 rounded-full border border-white/[0.1] px-2.5 py-1 text-xs text-zinc-400">{proposal.status === "GENERATING" ? "Generating" : proposal.status === "READY" ? "Ready to review" : "Failed"}</span>
                     </div>
                     {proposal.status === "GENERATING" && <div className="flex items-center gap-2 text-sm text-zinc-400"><LoaderCircle className="size-4 animate-spin" />Writing a cited patch from the indexed code…</div>}
@@ -306,7 +306,7 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
             </section>
 
             <section className="space-y-4" aria-labelledby="videos-heading">
-              <div className="flex items-end justify-between gap-4">
+              <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
                 <div><p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">RELATED WATCHING</p><h2 id="videos-heading" className="mt-1 text-xl font-semibold text-zinc-100">Videos for this codebase</h2></div>
                 <Button variant="outline" size="sm" onClick={() => void refreshVideos()} disabled={videosQuery.isFetching}><RefreshCw className={`size-4 ${videosQuery.isFetching ? "animate-spin" : ""}`} />Refresh</Button>
               </div>
