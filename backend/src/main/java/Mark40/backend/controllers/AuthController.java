@@ -2,7 +2,11 @@ package Mark40.backend.controllers;
 
 import java.util.Map;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,10 +21,21 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class AuthController {
     private final CurrentUser currentUser;
+    private final CookieCsrfTokenRepository csrfTokenRepository;
 
     @GetMapping("/login-url")
     public Map<String, String> loginUrl() {
        return Map.of("url", "/oauth2/authorization/github");
+    }
+
+    @GetMapping("/csrf")
+    public Map<String, String> csrfToken(HttpServletRequest request, HttpServletResponse response) {
+        CsrfToken token = csrfTokenRepository.loadToken(request);
+        if (token == null) {
+            token = csrfTokenRepository.generateToken(request);
+            csrfTokenRepository.saveToken(token, request, response);
+        }
+        return Map.of("headerName", token.getHeaderName(), "token", token.getToken());
     }
 
     @GetMapping ("/me")

@@ -41,18 +41,23 @@ public class SecurityConfig {
     }
 
     @Bean
+    CookieCsrfTokenRepository csrfTokenRepository(
+            @Value("${server.servlet.session.cookie.same-site:lax}") String cookieSameSite,
+            @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookies) {
+        CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        repository.setCookieCustomizer(cookie -> cookie
+                .path("/")
+                .sameSite(cookieSameSite)
+                .secure(secureCookies));
+        return repository;
+    }
+
+    @Bean
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             AuthenticationSuccessHandler oAuth2SuccessHandler,
             AuthenticationFailureHandler oAuth2FailureHandler,
-            @Value("${server.servlet.session.cookie.same-site:lax}") String cookieSameSite,
-            @Value("${server.servlet.session.cookie.secure:false}") boolean secureCookies) throws Exception {
-
-        CookieCsrfTokenRepository csrfTokenRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
-        csrfTokenRepository.setCookieCustomizer(cookie -> cookie
-                .path("/")
-                .sameSite(cookieSameSite)
-                .secure(secureCookies));
+            CookieCsrfTokenRepository csrfTokenRepository) throws Exception {
 
         http
             .cors(Customizer.withDefaults())

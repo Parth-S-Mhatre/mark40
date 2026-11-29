@@ -137,12 +137,32 @@ export function getGithubLoginUrl() {
   return `${getApiBaseUrl()}/oauth2/authorization/github`;
 }
 
-function getCsrfToken() {
+let csrfTokenRequest: Promise<string> | null = null;
+
+async function getCsrfToken() {
   if (typeof document === "undefined") return undefined;
   const tokenCookie = document.cookie.split(";").map((cookie) => cookie.trim())
     .find((cookie) => cookie.startsWith("XSRF-TOKEN="));
-  if (!tokenCookie) return undefined;
-  return decodeURIComponent(tokenCookie.slice("XSRF-TOKEN=".length));
+  if (tokenCookie) return decodeURIComponent(tokenCookie.slice("XSRF-TOKEN=".length));
+
+  // On a separately hosted frontend, the browser cannot expose Render's
+  // host-only XSRF cookie to JavaScript. Fetch the matching token over CORS.
+  if (!csrfTokenRequest) {
+    csrfTokenRequest = fetch(`${getApiBaseUrl()}/api/auth/csrf`, {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    }).then(async (response) => {
+      if (!response.ok) {
+        throw new ApiError(response.status, await parseError(response));
+      }
+      const data = await response.json() as { token: string };
+      return data.token;
+    }).catch((error: unknown) => {
+      csrfTokenRequest = null;
+      throw error;
+    });
+  }
+  return csrfTokenRequest;
 }
 
 async function parseError(res: Response): Promise<string> {
@@ -166,7 +186,9 @@ export async function apiFetch<T>(
 ): Promise<T> {
   let res: Response;
   const method = (init?.method ?? "GET").toUpperCase();
-  const csrfToken = getCsrfToken();
+  const csrfToken = !["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)
+    ? await getCsrfToken()
+    : undefined;
   const headers = {
     "Content-Type": "application/json",
     ...(init?.headers ?? {}),
