@@ -204,11 +204,11 @@ const build = gl => {
 const GooeyNav = ({
   items = DEFAULT_ITEMS,
   initialActiveIndex = 0,
-  activeIndex,
-  onChange,
+  activeIndex = undefined,
+  onChange = undefined,
   theme = 'dark',
-  color,
-  activeTextColor,
+  color = undefined,
+  activeTextColor = undefined,
   colors = [],
   size = 'md',
   frame = true,
@@ -220,7 +220,7 @@ const GooeyNav = ({
   wobble = 0.5,
   hoverEffect = true,
   className = '',
-  style
+  style = undefined
 }) => {
   const [innerIndex, setInnerIndex] = useState(initialActiveIndex);
   const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));

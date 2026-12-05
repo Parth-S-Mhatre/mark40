@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import type { ComponentType } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
@@ -27,6 +28,23 @@ import { ModeToggle } from "@/components/ui/mode-toggle";
 import { useCurrentUser } from "@/hooks/use-auth";
 import { getGithubLoginUrl } from "@/lib/api";
 import { cn } from "@/lib/utils";
+
+type GooeyNavProps = {
+  items: { label: string; href: string }[];
+  initialActiveIndex?: number;
+  theme?: "dark" | "light";
+  size?: "sm" | "md" | "lg";
+  frame?: boolean;
+  particleCount?: number;
+  spread?: number;
+  animationTime?: number;
+  timeVariance?: number;
+  gooeyness?: number;
+  wobble?: number;
+  hoverEffect?: boolean;
+};
+
+const LandingGooeyNav = GooeyNav as unknown as ComponentType<GooeyNavProps>;
 
 const features = [
   { icon: ShieldCheck, title: "GitHub connection", description: "Connect through GitHub OAuth and bring your repositories into the workspace." },
@@ -59,7 +77,7 @@ export function LandingPage() {
           </Link>
 
           <div className="hidden md:block">
-            <GooeyNav
+            <LandingGooeyNav
               items={navItems}
               initialActiveIndex={0}
               theme={resolvedTheme === "light" ? "light" : "dark"}
