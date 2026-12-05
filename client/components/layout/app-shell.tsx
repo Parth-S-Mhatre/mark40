@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogOut, Menu, User as UserIcon, X } from "lucide-react";
 
-import { Mark40Logo } from "@/components/icons/mark40-logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/ui/mode-toggle";
@@ -16,8 +15,9 @@ import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-3", className)}>
-      <Mark40Logo className="w-[8.5rem]" />
+    <div className={cn("flex flex-col", className)} aria-label="Mark40">
+      <span className="text-lg font-bold tracking-[0.18em] text-white">MARK40</span>
+      <span className="mt-0.5 font-mono text-[9px] font-medium tracking-[0.2em] text-blue-400">CODE INTELLIGENCE</span>
     </div>
   );
 }
@@ -59,7 +59,7 @@ export function AppShell({
   const displayName = user?.displayName || user?.githubUsername || "Developer";
 
   return (
-    <div className="ios-app flex min-h-svh overflow-x-hidden bg-background text-foreground">
+    <div className={cn("ios-app flex overflow-x-hidden bg-background text-foreground", fullBleed ? "h-dvh overflow-y-hidden" : "min-h-svh")}>
       {sidebarOpen && (
         <button
           type="button"
@@ -146,7 +146,7 @@ export function AppShell({
         </div>
       </aside>
 
-      <main className="relative flex min-h-svh min-w-0 flex-1 flex-col overflow-x-hidden bg-background">
+      <main className={cn("relative flex min-w-0 flex-1 flex-col overflow-x-hidden bg-background", fullBleed ? "h-full min-h-0 overflow-y-hidden" : "min-h-svh")}>
         <Button
           variant="ghost"
           size="icon"
@@ -174,8 +174,8 @@ export function AppShell({
             <UserAvatar user={user} className="hidden sm:flex" />
           </div>
         </header>}
-        <div className={cn("min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto", fullBleed ? "p-0" : "p-4 sm:p-8 lg:p-10")}>
-          <div key={pathname} className={cn("ios-page-enter", fullBleed && "h-full")}>{children}</div>
+        <div className={cn("min-h-0 min-w-0 flex-1 overflow-x-hidden", fullBleed ? "overflow-y-hidden p-0" : "overflow-y-auto p-4 sm:p-8 lg:p-10")}>
+          <div key={pathname} className={cn("ios-page-enter min-h-0", fullBleed && "flex h-full flex-col")}>{children}</div>
         </div>
       </main>
     </div>

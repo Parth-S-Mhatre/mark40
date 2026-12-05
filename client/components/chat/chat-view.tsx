@@ -120,7 +120,7 @@ export function ChatView({ repoId }: { repoId: string }) {
         </div>
       }
     >
-      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row">
         <ChatSidebar
           repo={{
             ...repo,
@@ -135,7 +135,7 @@ export function ChatView({ repoId }: { repoId: string }) {
           onSelectSession={setSelectedSessionId}
         />
 
-        <section className="flex min-h-[60vh] min-w-0 flex-1 flex-col md:min-h-0">
+        <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           {!ready ? (
             <IndexingState repo={repo} status={statusQuery.data} />
           ) : (

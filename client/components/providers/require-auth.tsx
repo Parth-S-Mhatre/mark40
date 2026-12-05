@@ -1,7 +1,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useCurrentUser } from "@/hooks/use-auth";
-import { Mark40Icon } from "@/components/icons/mark40-icon";
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { data: user, isLoading, isError } = useCurrentUser();
@@ -23,7 +22,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
           aria-live="polite"
         >
           <div className="relative flex size-16 items-center justify-center rounded-[1.35rem] border border-border bg-muted shadow-inner">
-            <Mark40Icon className="size-9" />
+            <span className="size-3 rounded-full bg-teal-400 shadow-[0_0_18px_rgba(45,212,191,0.7)]" aria-hidden="true" />
             <span className="absolute -right-1 -bottom-1 size-3 rounded-full border-2 border-card bg-teal-400 shadow-[0_0_12px_rgba(45,212,191,0.75)]" />
           </div>
 

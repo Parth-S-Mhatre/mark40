@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUpRight, ShieldCheck, User as UserIcon } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
+import { LanyardProfileCard } from "@/components/dashboard/lanyard-profile-card";
 import { AppShell } from "@/components/layout/app-shell";
 import { RequireAuth } from "@/components/providers/require-auth";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCurrentUser } from "@/hooks/use-auth";
 
@@ -25,19 +25,11 @@ export function SettingsDashboard() {
               <CardDescription className="text-zinc-400">Mark40 uses GitHub for sign-in and repository access.</CardDescription>
             </CardHeader>
             <CardContent className="p-5 sm:p-6">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <Avatar className="size-16 border border-white/[0.12]">
-                  <AvatarImage src={user?.avatarUrl ?? undefined} alt={user?.githubUsername ? `${user.githubUsername} GitHub avatar` : "GitHub avatar"} />
-                  <AvatarFallback className="bg-white/[0.06] text-zinc-300"><UserIcon className="size-6" /></AvatarFallback>
-                </Avatar>
-                <div className="min-w-0 flex-1">
-                  <p className="text-lg font-semibold tracking-tight">{isLoading ? "Loading account…" : user?.displayName || user?.githubUsername || "GitHub user"}</p>
-                  <p className="mt-1 text-sm text-zinc-400">{user?.githubUsername ? `@${user.githubUsername}` : "GitHub identity"}</p>
-                </div>
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-3 py-1.5 text-xs font-medium text-emerald-300"><span className="size-1.5 rounded-full bg-emerald-400" />Connected</span>
-              </div>
+              {user ? <LanyardProfileCard user={user} /> : (
+                <div className="h-56 animate-pulse rounded-2xl border border-white/[0.08] bg-white/[0.03]" role="status" aria-label={isLoading ? "Loading profile" : "Profile unavailable"} />
+              )}
 
-              <dl className="mt-7 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              <dl className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 <DetailRow label="Display name" value={user?.displayName || "Not provided by GitHub"} />
                 <DetailRow label="GitHub username" value={user?.githubUsername ? `@${user.githubUsername}` : "Unavailable"} />
                 <DetailRow label="GitHub account ID" value={user?.githubId != null ? String(user.githubId) : "Unavailable"} />

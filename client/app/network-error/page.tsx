@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { ArrowLeft, ArrowRight, RefreshCw, WifiOff } from "lucide-react";
-import { Mark40Logo } from "@/components/icons/mark40-logo";
 
 export default function NetworkErrorPage() {
   function returnToApp() {
@@ -25,7 +24,7 @@ export default function NetworkErrorPage() {
     <main className="min-h-svh overflow-hidden bg-[#f7f9fc] text-[#182b49] dark:bg-[#070b12] dark:text-zinc-100">
       <header className="relative z-10 mx-auto flex h-[72px] max-w-[1440px] items-center justify-between border-b border-[#203d65]/10 px-5 dark:border-white/10 sm:px-8 lg:px-12">
         <Link href="/" className="inline-flex items-center gap-3" aria-label="Mark40 home">
-          <Mark40Logo className="w-32" />
+          <span className="text-lg font-bold tracking-[0.18em] text-[#203f69] dark:text-white">MARK40</span>
         </Link>
         <span className="hidden items-center gap-2 text-xs text-[#60728d] dark:text-zinc-400 sm:inline-flex"><span className="size-2 rounded-full bg-amber-500" />Service connection interrupted</span>
         <span className="inline-flex items-center gap-2 text-[11px] text-[#60728d] dark:text-zinc-400 sm:hidden"><span className="size-2 rounded-full bg-amber-500" />Offline</span>

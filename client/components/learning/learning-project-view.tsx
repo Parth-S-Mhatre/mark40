@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, BookOpenText, Check, Copy, Download, ExternalLink, LoaderCircle, MessageSquare, Play, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpenText, Copy, Download, ExternalLink, LoaderCircle, MessageSquare, Play, RefreshCw, Sparkles } from "lucide-react";
 
 import { AppShell } from "@/components/layout/app-shell";
+import { GradientAscii } from "@/components/effects/gradient-ascii";
+import { PatternWaves } from "@/components/effects/pattern-waves";
+import { SpringCheck } from "@/components/react-bits/spring-check";
 import { RequireAuth } from "@/components/providers/require-auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -158,14 +161,15 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
       }
     >
       <main className="mx-auto w-full min-w-0 max-w-6xl space-y-6 py-4 sm:py-6">
-        <section className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+        <section className="relative isolate flex flex-col justify-between gap-4 overflow-hidden rounded-2xl sm:flex-row sm:items-end">
+          <GradientAscii className="left-auto w-2/3 opacity-25 dark:opacity-40" cellSize={18} />
+          <div className="relative z-10">
             <p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">LEARNING PROJECT</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-100">Understand {repo.name}</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">{repo.description || "Build a clear mental model of this repository, then learn by making a small, grounded change."}</p>
           </div>
           {repo.indexStatus === "READY" && repo.htmlUrl && (
-            <a href={repo.htmlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-zinc-500 transition hover:text-[#1d1d1f] dark:text-zinc-400 dark:hover:text-white">
+            <a href={repo.htmlUrl} target="_blank" rel="noreferrer" className="relative z-10 inline-flex items-center gap-2 text-sm text-zinc-500 transition hover:text-[#1d1d1f] dark:text-zinc-400 dark:hover:text-white">
               View on GitHub <ExternalLink className="size-4" />
             </a>
           )}
@@ -201,15 +205,16 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
           </Card>
         ) : plan?.roadmap ? (
           <>
-            <Card className="border-white/[0.08] bg-[#101012] text-zinc-100">
-              <CardHeader className="flex flex-row items-start justify-between gap-4">
+            <Card className="relative isolate overflow-hidden border-white/[0.08] bg-[#101012] text-zinc-100">
+              <PatternWaves className="opacity-35" />
+              <CardHeader className="relative z-10 flex flex-row items-start justify-between gap-4">
                 <div>
                   <CardTitle className="text-xl">Project overview</CardTitle>
                   <p className="reading-copy mt-3 max-w-4xl text-zinc-300">{plan.roadmap.projectSummary}</p>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/[0.1] px-3 py-1 text-xs text-zinc-400">{progressPercent}% complete</span>
               </CardHeader>
-              <CardContent className="pb-6">
+              <CardContent className="relative z-10 pb-6">
                 <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
                   <div className="h-full rounded-full bg-blue-500 transition-[width] duration-500 ease-out" style={{ width: `${progressPercent}%` }} />
                 </div>
@@ -231,17 +236,12 @@ function LearningProjectContent({ repoId }: { repoId: string }) {
                     <Card key={`${index}-${module.title}`} className="border-white/[0.08] bg-[#101012] text-zinc-100 transition duration-300 hover:border-blue-400/20">
                       <CardContent className="p-5 sm:p-6">
                         <div className="flex items-start gap-4">
-                          <button type="button" aria-label={`${completed ? "Mark" : "Complete"} ${module.title}`} aria-pressed={completed}
-                            onClick={() => updateProgress.mutate({ moduleIndex: index, completed: !completed })}
-                            className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border transition ${completed ? "border-emerald-400 bg-emerald-400 text-black" : "border-white/20 text-transparent hover:border-blue-300"}`}>
-                            <Check className="size-4" />
-                          </button>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-xs font-medium text-blue-300">MODULE {String(index + 1).padStart(2, "0")}</span>
                               <span className="text-xs text-zinc-500">{module.difficulty} · {module.estimatedMinutes} min</span>
                             </div>
-                            <h3 className={`mt-2 text-lg font-semibold ${completed ? "text-zinc-400 line-through" : "text-zinc-100"}`}>{module.title}</h3>
+                            <h3 className="mt-2 text-lg font-semibold text-zinc-100"><SpringCheck label={module.title} checked={completed} disabled={updateProgress.isPending} onChange={(checked) => updateProgress.mutate({ moduleIndex: index, completed: checked })} /></h3>
                             <p className="reading-copy mt-1 text-zinc-400">{module.objective}</p>
                             <div className="reading-copy mt-4 space-y-4 text-zinc-300">
                               <p className="whitespace-pre-wrap">{module.lesson}</p>

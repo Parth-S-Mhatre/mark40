@@ -5,6 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, ShieldCheck } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
+import { GradientAscii } from "@/components/effects/gradient-ascii";
+import { PatternWaves } from "@/components/effects/pattern-waves";
+import { DodgeField } from "@/components/react-bits/dodge-field";
 import { BrandMark } from "@/components/layout/app-shell";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -42,10 +45,12 @@ function AuthContent() {
         <div className="absolute -left-40 top-1/3 size-[28rem] rounded-full bg-blue-600/[0.08] blur-[100px]" />
         <div className="absolute -right-32 bottom-0 size-[24rem] rounded-full bg-cyan-500/[0.05] blur-[100px]" />
       </div>
+      <GradientAscii className="opacity-[0.12] dark:opacity-[0.2]" cellSize={18} />
 
       <section className="relative grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-black/[0.08] bg-white shadow-[0_24px_70px_rgba(15,23,42,0.1)] dark:border-white/[0.09] dark:bg-[#101114] dark:shadow-[0_30px_100px_rgba(0,0,0,0.45)] md:grid-cols-[1.1fr_0.9fr]">
         <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden border-b border-black/[0.08] p-6 dark:border-white/[0.08] sm:min-h-[430px] sm:p-10 md:border-b-0 md:border-r">
-          <BrandMark className="[&_p:first-child]:text-zinc-100" />
+          <PatternWaves className="opacity-45 dark:opacity-30" />
+          <div className="relative z-10"><BrandMark className="[&_p:first-child]:text-zinc-100" /></div>
           <div className="relative z-10 mt-8 max-w-md sm:mt-12 md:mt-0">
             <p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">CODE INTELLIGENCE</p>
             <h1 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#1d1d1f] dark:text-white sm:text-5xl">Explore your codebase.</h1>
@@ -68,11 +73,13 @@ function AuthContent() {
             </Alert>
           )}
 
-          <a href={getGithubLoginUrl()} className={cn(buttonVariants({ variant: "default", size: "lg" }), "mt-8 h-12 w-full rounded-xl !bg-[#24292f] text-white hover:!bg-[#32383f] dark:!bg-white dark:text-[#111318] dark:hover:!bg-zinc-200")}>
-            <GitHubIcon className="size-5" />
-            <span>Continue with GitHub</span>
-            <ArrowRight className="ml-auto size-4 opacity-60" />
-          </a>
+          <DodgeField className="mt-5" fieldHeight={76} reach={18} radius={112} patience={2}>
+            <a href={getGithubLoginUrl()} className={cn(buttonVariants({ variant: "default", size: "lg" }), "h-12 w-full rounded-xl !bg-[#24292f] text-white hover:!bg-[#32383f] dark:!bg-white dark:text-[#111318] dark:hover:!bg-zinc-200")}>
+              <GitHubIcon className="size-5" />
+              <span>Continue with GitHub</span>
+              <ArrowRight className="ml-auto size-4 opacity-60" />
+            </a>
+          </DodgeField>
           <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-zinc-500"><ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-400" />Authentication is handled by GitHub. Mark40 uses the repository permissions you approve.</p>
         </div>
       </section>

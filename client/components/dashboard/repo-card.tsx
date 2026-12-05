@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, BookOpenText, Check, ExternalLink, GitBranch, LoaderCircle, MessageSquare, Sparkles } from "lucide-react";
 
@@ -42,6 +42,16 @@ export function RepoCard({ repo }: { repo: Repository }) {
   const isIndexing = repo.indexStatus === "INDEXING";
   const isReady = repo.indexStatus === "READY";
   const indexComplete = waitingForIndex && isReady;
+  const chromaHue = language.label === "Python" || language.label === "Py" ? 205
+    : language.label === "Java" ? 28
+      : language.label === "JS" || language.label === "JavaScript" ? 48
+        : language.label === "TypeScript" || language.label === "TS" ? 215 : 188;
+
+  function moveChromaSpotlight(event: PointerEvent<HTMLElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--chroma-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--chroma-y", `${event.clientY - bounds.top}px`);
+  }
 
   useEffect(() => {
     if (!waitingForIndex || !isReady) return;
@@ -50,8 +60,8 @@ export function RepoCard({ repo }: { repo: Repository }) {
   }, [waitingForIndex, isReady, repo.id, router]);
 
   return (
-    <article className={`group flex min-h-[290px] flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white text-[#1d1d1f] shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_14px_30px_rgba(0,0,0,0.09)] dark:border-white/[0.08] dark:bg-[#1b1b1e] dark:text-zinc-100 dark:shadow-[0_8px_24px_rgba(0,0,0,0.18)] ${indexComplete ? "repo-index-complete" : ""}`}>
-      <header className="flex min-h-[82px] items-start justify-between gap-3 px-5 py-4">
+    <article onPointerMove={moveChromaSpotlight} style={{ "--chroma-hue": chromaHue } as CSSProperties} className={`chroma-repo-card group isolate flex min-h-[290px] flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white text-[#1d1d1f] shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_14px_30px_rgba(0,0,0,0.09)] dark:border-white/[0.08] dark:bg-[#1b1b1e] dark:text-zinc-100 dark:shadow-[0_8px_24px_rgba(0,0,0,0.18)] ${indexComplete ? "repo-index-complete" : ""}`}>
+      <header className="relative z-10 flex min-h-[82px] items-start justify-between gap-3 px-5 py-4">
         <div className="flex min-w-0 items-center gap-3">
           <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-xs font-bold shadow-sm ${language.color}`}>{language.icon}</span>
           <div className="min-w-0">
@@ -62,7 +72,7 @@ export function RepoCard({ repo }: { repo: Repository }) {
         <IndexStatusBadge status={repo.indexStatus} />
       </header>
 
-      <div className="flex-1 border-t border-black/[0.06] px-5 py-4 dark:border-white/[0.07]">
+      <div className="relative z-10 flex-1 border-t border-black/[0.06] px-5 py-4 dark:border-white/[0.07]">
         <p className="line-clamp-2 min-h-10 text-sm leading-5 text-zinc-500 dark:text-zinc-400">{repo.description || "No description provided."}</p>
         {isIndexing ? (
           <div className="mt-4 space-y-2" aria-label={`Indexing progress ${progress}%`}>
@@ -77,7 +87,7 @@ export function RepoCard({ repo }: { repo: Repository }) {
         </div>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-3.5 dark:border-white/[0.07] sm:px-5">
+      <footer className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] px-4 py-3.5 dark:border-white/[0.07] sm:px-5">
         {repo.htmlUrl ? <a href={repo.htmlUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 transition hover:text-[#1d1d1f] dark:text-zinc-300 dark:hover:text-white"><ExternalLink className="size-4" />GitHub</a> : <span />}
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           {indexComplete ? (

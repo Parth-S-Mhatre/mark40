@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 
 import { ChatMarkdown } from "@/components/chat/chat-markdown";
 import { CitationChips } from "@/components/chat/citation-chips";
+import { LatticeLoader } from "@/components/react-bits/lattice-loader";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
 import {
@@ -35,7 +36,11 @@ export function ChatMessages({
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const bottom = bottomRef.current;
+    const viewport = bottom?.closest<HTMLElement>('[data-slot="scroll-area-viewport"]');
+    if (viewport) {
+      viewport.scrollTo({ top: viewport.scrollHeight, behavior: "smooth" });
+    }
   }, [messages, streamText]);
 
   if (isLoading) {
@@ -49,7 +54,7 @@ export function ChatMessages({
   }
 
   return (
-    <ScrollArea className="flex-1">
+    <ScrollArea className="min-h-0 flex-1">
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 sm:px-6">
         {messages.length === 0 && !streamText && (
           <div className="rounded-2xl border border-border/80 bg-card px-6 py-9 text-center shadow-sm sm:py-11">
@@ -121,10 +126,8 @@ export function ChatMessages({
               </MessageAvatar>
               <MessageContent>
                 <Bubble variant="muted" align="start">
-                  <BubbleContent className="flex items-center gap-1.5 px-4 py-3 text-muted-foreground" aria-label="Assistant is typing">
-                    <span className="typing-dot" />
-                    <span className="typing-dot" />
-                    <span className="typing-dot" />
+                  <BubbleContent className="px-4 py-3 text-muted-foreground">
+                    <LatticeLoader label="Thinking" />
                   </BubbleContent>
                 </Bubble>
               </MessageContent>

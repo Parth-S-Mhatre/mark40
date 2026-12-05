@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
@@ -11,6 +11,7 @@ import {
   Braces,
   Check,
   Database,
+  Linkedin,
   Menu,
   Search,
   ShieldCheck,
@@ -18,7 +19,9 @@ import {
 } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
-import { Mark40Logo } from "@/components/icons/mark40-logo";
+import { GradientAscii } from "@/components/effects/gradient-ascii";
+import { PatternWaves } from "@/components/effects/pattern-waves";
+import { GooeyNav } from "@/components/landing/gooey-nav";
 import { AnswerPreview } from "@/components/landing/product-preview";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { useCurrentUser } from "@/hooks/use-auth";
@@ -37,30 +40,24 @@ const features = [
 export function LandingPage() {
   const { data: user } = useCurrentUser();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [navPill, setNavPill] = useState({ left: 0, width: 0, visible: false });
-  const desktopNavRef = useRef<HTMLElement>(null);
   const primaryHref = user ? "/dashboard" : getGithubLoginUrl();
   const primaryLabel = user ? "Open workspace" : "Connect GitHub";
-
-  function moveNavPill(event: MouseEvent<HTMLAnchorElement> | FocusEvent<HTMLAnchorElement>) {
-    const link = event.currentTarget;
-    setNavPill({ left: link.offsetLeft, width: link.offsetWidth, visible: true });
-  }
+  const navItems = [
+    { label: "Features", href: "#features" },
+    { label: "Preview", href: "#preview" },
+    { label: user ? "Workspace" : "Login", href: user ? "/dashboard" : "/login" },
+  ];
 
   return (
-    <main className="min-h-svh bg-white text-[#1d1d1f] transition-colors dark:bg-black dark:text-zinc-100">
+    <main className="relative isolate min-h-svh bg-white text-[#1d1d1f] transition-colors dark:bg-black dark:text-zinc-100">
+      <GradientAscii className="fixed inset-0 z-0 opacity-[0.34] dark:opacity-[0.44]" cellSize={17} monochrome />
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-white/[0.08] dark:bg-black/95">
         <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Mark40 home">
-            <Mark40Logo className="w-32" />
+            <span className="text-lg font-bold tracking-[0.18em] text-[#17191d] dark:text-white">MARK40</span>
           </Link>
 
-          <nav ref={desktopNavRef} aria-label="Main navigation" onMouseLeave={() => setNavPill((current) => ({ ...current, visible: false }))} className="relative hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/55 p-1 shadow-sm backdrop-blur-md dark:border-white/[0.1] dark:bg-white/[0.035] md:flex">
-            <span aria-hidden="true" className="ios-nav-glass-pill" style={{ left: navPill.left, width: navPill.width, opacity: navPill.visible ? 1 : 0 }} />
-            <a onMouseEnter={moveNavPill} onFocus={moveNavPill} className="relative z-10 rounded-full px-3.5 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-none dark:text-zinc-300 dark:hover:text-white" href="#features">Features</a>
-            <a onMouseEnter={moveNavPill} onFocus={moveNavPill} className="relative z-10 rounded-full px-3.5 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-none dark:text-zinc-300 dark:hover:text-white" href="#preview">Preview</a>
-            <Link onMouseEnter={moveNavPill} onFocus={moveNavPill} className="relative z-10 rounded-full px-3.5 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-none dark:text-zinc-300 dark:hover:text-white" href={user ? "/dashboard" : "/login"}>{user ? "Workspace" : "Login"}</Link>
-          </nav>
+          <GooeyNav items={navItems} />
 
           <div className="hidden items-center gap-3 md:flex"><ModeToggle /><PrimaryLink href={primaryHref} label={primaryLabel} compact /></div>
           <div className="flex items-center gap-2 md:hidden"><ModeToggle /><button type="button" aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="grid size-10 place-items-center rounded-lg border border-slate-200 text-slate-700 dark:border-white/[0.14] dark:text-zinc-200">
@@ -70,17 +67,17 @@ export function LandingPage() {
         {mobileMenuOpen && <nav aria-label="Mobile navigation" className="border-t border-slate-200 bg-white px-5 py-4 dark:border-white/[0.1] dark:bg-[#17181b] md:hidden"><div className="mx-auto flex max-w-7xl flex-col gap-1"><a onClick={() => setMobileMenuOpen(false)} className="rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-white/[0.06]" href="#features">Features</a><a onClick={() => setMobileMenuOpen(false)} className="rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-white/[0.06]" href="#preview">Preview</a><Link onClick={() => setMobileMenuOpen(false)} className="rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-white/[0.06]" href={user ? "/dashboard" : "/login"}>{user ? "Workspace" : "Login"}</Link><PrimaryLink href={primaryHref} label={primaryLabel} /></div></nav>}
       </header>
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <section className="grid items-center gap-12 py-14 sm:py-20 lg:min-h-[610px] lg:grid-cols-[0.88fr_1.12fr] lg:gap-14 lg:py-16">
           <div className="max-w-xl">
             <p className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-blue-700"><span className="size-1.5 rounded-full bg-blue-600" />YOUR CODEBASE, IN CONTEXT</p>
             <h1 className="landing-display text-balance text-[2.5rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#11151b] dark:text-zinc-100 sm:text-5xl">Understand your <span className="text-blue-600 dark:text-blue-400">codebase.</span><br />Without the digging.</h1>
             <p className="mt-6 max-w-lg text-pretty text-base leading-7 text-slate-600 dark:text-zinc-400 sm:text-[17px]">Connect your GitHub repository and ask better questions about the code you already own.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3"><PrimaryLink href={primaryHref} label={primaryLabel} /><a href="#preview" className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 dark:border-white/[0.15] dark:bg-[#1b1c20] dark:text-zinc-100 dark:hover:bg-white/[0.06]">Explore preview <ArrowRight className="size-4" /></a></div>
+            <div className="mt-8 flex flex-wrap items-center gap-3"><PrimaryLink href={primaryHref} label={primaryLabel} /><a href="#preview" onPointerMove={trackActionPointer} className="reactbits-action-button inline-flex h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 dark:border-white/[0.15] dark:bg-[#1b1c20] dark:text-zinc-100 dark:hover:bg-white/[0.06]"><span>Explore preview</span><ArrowRight data-action-arrow className="size-4" /></a></div>
             <p className="mt-4 flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400"><ShieldCheck className="size-3.5 text-slate-400" />GitHub handles sign-in and repository authorization.</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-5 text-xs text-slate-500 dark:border-white/[0.1] dark:text-zinc-400"><span className="inline-flex items-center gap-1.5"><CheckMark />Repository context</span><span className="inline-flex items-center gap-1.5"><CheckMark />Source-linked answers</span></div>
           </div>
-          <div className="relative grid min-h-[390px] place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-[#f5f7fa] dark:border-white/[0.1] dark:bg-[#0c0d0f] sm:min-h-[480px]">
+          <div className="relative isolate grid min-h-[390px] place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-[#f5f7fa] dark:border-white/[0.1] dark:bg-[#0c0d0f] sm:min-h-[480px]">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.10),transparent_62%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.16),transparent_62%)]" />
             <Globe />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7">
@@ -109,17 +106,26 @@ export function LandingPage() {
           <AnswerPreview />
         </section>
 
-        <section className="mb-16 flex flex-col justify-between gap-6 rounded-2xl bg-slate-100 px-6 py-9 text-[#1d1d1f] dark:bg-[#11151b] dark:text-white sm:flex-row sm:items-center sm:px-9 sm:py-10">
-          <div className="max-w-xl"><p className="text-[10px] font-semibold tracking-[0.16em] text-blue-700 dark:text-blue-300">READY WHEN YOU ARE</p><h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Your codebase deserves better context.</h2><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Connect your repository, explore your project and understand your code with Mark40.</p></div>
-          <PrimaryLink href={primaryHref} label={primaryLabel} light />
+        <section className="relative isolate mb-16 flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-slate-100 px-6 py-9 text-[#1d1d1f] dark:bg-[#11151b] dark:text-white sm:flex-row sm:items-center sm:px-9 sm:py-10">
+          <div className="relative z-10 max-w-xl"><p className="text-[10px] font-semibold tracking-[0.16em] text-blue-700 dark:text-blue-300">READY WHEN YOU ARE</p><h2 className="mt-2 text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">Your codebase deserves better context.</h2><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">Connect your repository, explore your project and understand your code with Mark40.</p></div>
+          <div className="relative z-10"><PrimaryLink href={primaryHref} label={primaryLabel} light /></div>
         </section>
       </div>
 
-      <footer className="border-t border-slate-200 bg-white dark:border-white/[0.08] dark:bg-black">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <Link href="/" className="flex items-center" aria-label="Mark40 home"><Mark40Logo className="w-28" /></Link>
+      <footer className="relative isolate overflow-hidden border-t border-slate-200 bg-white dark:border-white/[0.08] dark:bg-black">
+        <PatternWaves className="opacity-30 dark:opacity-40" spacing={15} />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-5 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <Link href="/" className="flex items-center" aria-label="Mark40 home"><span className="text-sm font-bold tracking-[0.18em] text-[#17191d] dark:text-white">MARK40</span></Link>
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-5 text-xs text-slate-500 dark:text-zinc-400"><a className="hover:text-slate-900 dark:hover:text-white" href="#features">Features</a><a className="hover:text-slate-900 dark:hover:text-white" href="#preview">Preview</a><Link className="hover:text-slate-900 dark:hover:text-white" href={user ? "/dashboard" : "/login"}>{user ? "Workspace" : "Login"}</Link></nav>
-          <p className="text-xs text-slate-400 dark:text-zinc-500">© {new Date().getFullYear()} Mark40</p>
+          <div className="flex flex-col gap-2 sm:items-end">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-500 dark:text-zinc-400">
+              <span>Built by <span className="font-medium text-slate-800 dark:text-zinc-200">Parth Sanjay Mhatre</span></span>
+              <span aria-hidden="true" className="hidden h-3.5 w-px bg-slate-300 dark:bg-white/15 sm:block" />
+              <a href="https://www.linkedin.com/in/parthmhatre007" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-slate-900 dark:hover:text-white"><Linkedin className="size-3.5" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+              <a href="https://github.com/Parth-S-Mhatre" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-slate-900 dark:hover:text-white"><GitHubIcon className="size-3.5" />GitHub<span className="sr-only"> (opens in a new tab)</span></a>
+            </div>
+            <p className="text-[11px] text-slate-400 dark:text-zinc-500">© {new Date().getFullYear()} Mark40</p>
+          </div>
         </div>
       </footer>
     </main>
@@ -182,9 +188,15 @@ function Globe() {
 }
 
 function PrimaryLink({ href, label, compact = false, light = false }: { href: string; label: string; compact?: boolean; light?: boolean }) {
-  return <a href={href} className={cn("ios-glass-hover inline-flex h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition", compact && "h-9 px-3.5 text-xs", light ? "bg-white text-slate-950 hover:bg-slate-100" : "bg-[#11151b] text-white hover:bg-[#272d36]")}>
-    <GitHubIcon className="size-4" /><span>{label}</span><ArrowRight className="size-3.5 opacity-70" />
+  return <a href={href} onPointerMove={trackActionPointer} className={cn("reactbits-action-button inline-flex h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition", compact && "h-9 px-3.5 text-xs", light ? "bg-white text-slate-950 hover:bg-slate-100" : "bg-[#11151b] text-white hover:bg-[#272d36]")}>
+    <GitHubIcon className="size-4" /><span>{label}</span><ArrowRight data-action-arrow className="size-3.5 opacity-70" />
   </a>;
+}
+
+function trackActionPointer(event: ReactPointerEvent<HTMLAnchorElement>) {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--action-x", `${event.clientX - bounds.left}px`);
+  event.currentTarget.style.setProperty("--action-y", `${event.clientY - bounds.top}px`);
 }
 
 function CheckMark() {

@@ -29,7 +29,7 @@ export function ChatComposer({
   }
 
   return (
-    <div className="border-t border-border/80 bg-background/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:p-4">
+    <div className="shrink-0 border-t border-border/80 bg-background/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:p-4">
       <div className="mx-auto max-w-4xl min-w-0 space-y-2">
         <div className="flex min-w-0 items-end gap-2 rounded-[1.25rem] border border-border/80 bg-card p-2 shadow-sm transition-shadow duration-150 focus-within:ring-2 focus-within:ring-ring/20">
           <Textarea

@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, CircleAlert, Database, GitBranch, RefreshCw } from "lucide-react";
 
 import { RepoCard } from "@/components/dashboard/repo-card";
+import { PatternWaves } from "@/components/effects/pattern-waves";
 import { AppShell } from "@/components/layout/app-shell";
 import { RequireAuth } from "@/components/providers/require-auth";
 import { Button } from "@/components/ui/button";
@@ -29,7 +30,7 @@ export function OverviewDashboard() {
       <AppShell user={user}>
         <div className="mx-auto w-full max-w-6xl space-y-7">
           <section className="relative isolate overflow-hidden rounded-[26px] border border-black/[0.08] bg-[#f6f8fb] px-6 py-7 shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:border-white/[0.09] dark:bg-[#101114] dark:shadow-[0_18px_50px_rgba(0,0,0,0.2)] sm:px-9 sm:py-9">
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-3/5 opacity-45" aria-hidden="true"><WorkspaceMap /></div>
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-3/5 opacity-45" aria-hidden="true"><PatternWaves className="opacity-55" /><WorkspaceMap /></div>
             <div className="relative z-10 max-w-xl">
               <p className="font-mono text-[11px] tracking-[0.16em] text-blue-400">WORKSPACE / OVERVIEW</p>
               <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-[#1d1d1f] dark:text-white sm:text-[2.65rem]">Your repositories</h1>
