@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type CSSProperties, type PointerEvent } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
+import { GitHubIcon } from "@/components/icons/github-icon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { User } from "@/lib/api";
 
@@ -45,7 +46,7 @@ export function LanyardProfileCard({ user }: { user: User }) {
               <h2 className="mt-1 truncate text-xl font-semibold tracking-tight text-foreground">{user.displayName || user.githubUsername}</h2>
               <p className="mt-1 text-sm text-zinc-400">@{user.githubUsername}</p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs text-zinc-300"><Github className="size-3.5" />GitHub OAuth</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs text-zinc-300"><GitHubIcon className="size-3.5" />GitHub OAuth</span>
                 <a href={profileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.035] px-3 py-1.5 text-xs text-zinc-300 transition hover:border-blue-300/30 hover:text-white">View profile<ArrowUpRight className="size-3.5" /></a>
               </div>
             </div>
