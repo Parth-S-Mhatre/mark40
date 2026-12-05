@@ -126,8 +126,8 @@ export function AppShell({
           <div className="flex min-w-0 items-center gap-3">
             <UserAvatar user={user} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-zinc-100">{displayName}</p>
-              <p className="truncate text-sm text-zinc-400">
+              <p className="truncate text-base font-semibold leading-tight text-zinc-100">{displayName}</p>
+              <p className="mt-1 truncate text-base leading-tight text-zinc-400">
                 {user?.githubUsername ? `@${user.githubUsername}` : "GitHub User"}
               </p>
             </div>
