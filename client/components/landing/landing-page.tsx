@@ -11,7 +11,6 @@ import {
   Braces,
   Check,
   Database,
-  Linkedin,
   Menu,
   Search,
   ShieldCheck,
@@ -19,9 +18,10 @@ import {
 } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
+import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 import { GradientAscii } from "@/components/effects/gradient-ascii";
 import { PatternWaves } from "@/components/effects/pattern-waves";
-import { GooeyNav } from "@/components/landing/gooey-nav";
+import GooeyNav from "@/components/landing/gooey-nav";
 import { AnswerPreview } from "@/components/landing/product-preview";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import { useCurrentUser } from "@/hooks/use-auth";
@@ -39,6 +39,7 @@ const features = [
 
 export function LandingPage() {
   const { data: user } = useCurrentUser();
+  const { resolvedTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const primaryHref = user ? "/dashboard" : getGithubLoginUrl();
   const primaryLabel = user ? "Open workspace" : "Connect GitHub";
@@ -57,7 +58,22 @@ export function LandingPage() {
             <span className="text-lg font-bold tracking-[0.18em] text-[#17191d] dark:text-white">MARK40</span>
           </Link>
 
-          <GooeyNav items={navItems} />
+          <div className="hidden md:block">
+            <GooeyNav
+              items={navItems}
+              initialActiveIndex={0}
+              theme={resolvedTheme === "light" ? "light" : "dark"}
+              size="md"
+              frame
+              particleCount={15}
+              spread={56}
+              animationTime={600}
+              timeVariance={300}
+              gooeyness={0.5}
+              wobble={0.5}
+              hoverEffect
+            />
+          </div>
 
           <div className="hidden items-center gap-3 md:flex"><ModeToggle /><PrimaryLink href={primaryHref} label={primaryLabel} compact /></div>
           <div className="flex items-center gap-2 md:hidden"><ModeToggle /><button type="button" aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="grid size-10 place-items-center rounded-lg border border-slate-200 text-slate-700 dark:border-white/[0.14] dark:text-zinc-200">
@@ -121,7 +137,7 @@ export function LandingPage() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-500 dark:text-zinc-400">
               <span>Built by <span className="font-medium text-slate-800 dark:text-zinc-200">Parth Sanjay Mhatre</span></span>
               <span aria-hidden="true" className="hidden h-3.5 w-px bg-slate-300 dark:bg-white/15 sm:block" />
-              <a href="https://www.linkedin.com/in/parthmhatre007" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-slate-900 dark:hover:text-white"><Linkedin className="size-3.5" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+              <a href="https://www.linkedin.com/in/parthmhatre007" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-slate-900 dark:hover:text-white"><LinkedInIcon className="size-3.5" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
               <a href="https://github.com/Parth-S-Mhatre" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-slate-900 dark:hover:text-white"><GitHubIcon className="size-3.5" />GitHub<span className="sr-only"> (opens in a new tab)</span></a>
             </div>
             <p className="text-[11px] text-slate-400 dark:text-zinc-500">© {new Date().getFullYear()} Mark40</p>
