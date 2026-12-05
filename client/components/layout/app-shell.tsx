@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 export function BrandMark({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col", className)} aria-label="Mark40">
-      <span className="text-lg font-bold tracking-[0.18em] text-white">MARK40</span>
+      <span className="text-lg font-bold tracking-[0.18em] text-[#17191d] dark:text-white">MARK40</span>
       <span className="mt-0.5 font-mono text-[9px] font-medium tracking-[0.2em] text-blue-400">CODE INTELLIGENCE</span>
     </div>
   );
@@ -71,7 +71,7 @@ export function AppShell({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col border-r border-white/[0.08] !bg-black px-5 transition-transform duration-300 lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col border-r border-black/[0.08] bg-white px-5 transition-transform duration-300 dark:border-white/[0.08] dark:bg-black lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -80,7 +80,7 @@ export function AppShell({
           <Button
             variant="ghost"
             size="icon"
-            className="text-zinc-400 hover:bg-white/[0.08] hover:text-white lg:hidden"
+            className="text-slate-500 hover:bg-black/[0.05] hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white lg:hidden"
             aria-label="Close navigation menu"
             onClick={() => setSidebarOpen(false)}
           >
@@ -91,7 +91,7 @@ export function AppShell({
         <nav aria-label="Workspace navigation" className="flex-1 pt-5">
           {dashboardNavGroups.map((group) => (
             <section key={group.label} className="mb-8">
-              <h2 className="mb-3 px-3 text-sm font-semibold text-zinc-400">
+              <h2 className="mb-3 px-3 text-sm font-semibold text-slate-500 dark:text-zinc-400">
                 {group.label}
               </h2>
               <div className="space-y-1">
@@ -108,8 +108,8 @@ export function AppShell({
                       className={cn(
                         "flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium transition-colors",
                         isActive
-                          ? "bg-blue-500/15 text-blue-300"
-                          : "text-zinc-300 hover:bg-white/[0.08] hover:text-white",
+                          ? "bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"
+                          : "text-slate-700 hover:bg-black/[0.05] hover:text-slate-950 dark:text-zinc-300 dark:hover:bg-white/[0.08] dark:hover:text-white",
                       )}
                     >
                       <Icon className="size-5" />
@@ -122,19 +122,19 @@ export function AppShell({
           ))}
         </nav>
 
-        <div className="-mx-5 mt-auto border-t border-white/[0.08] px-5 py-4">
+        <div className="-mx-5 mt-auto border-t border-black/[0.08] px-5 py-4 dark:border-white/[0.08]">
           <div className="flex min-w-0 items-center gap-3">
             <UserAvatar user={user} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-base font-semibold leading-tight text-zinc-100">{displayName}</p>
-              <p className="mt-1 truncate text-base leading-tight text-zinc-400">
+              <p className="truncate text-base font-semibold leading-tight text-slate-900 dark:text-zinc-100">{displayName}</p>
+              <p className="mt-1 truncate text-base leading-tight text-slate-500 dark:text-zinc-400">
                 {user?.githubUsername ? `@${user.githubUsername}` : "GitHub User"}
               </p>
             </div>
             <Button
               variant="ghost"
               size="icon"
-              className="size-9 shrink-0 text-zinc-400 hover:bg-white/[0.08] hover:text-white"
+              className="size-9 shrink-0 text-slate-500 hover:bg-black/[0.05] hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white"
               title="Log out"
               aria-label="Log out"
               disabled={logout.isPending}
